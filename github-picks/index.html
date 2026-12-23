@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub 开源项目精选 · 可筛选可排序</title>
+<meta name="description" content="码科智能 Mark.AI 精选 GitHub 开源项目：仓库名、地址、一句话简介、Stars、项目类型、标签与推荐指数，支持筛选与排序，适配桌面与手机。">
+<style>
+  :root{
+    --bg:#f5f7fc; --surface:#ffffff; --surface-2:#f8faff;
+    --ink:#1b2436; --ink-2:#5b677d; --ink-3:#8a95a9;
+    --line:#e5eaf3; --line-2:#eef2f8;
+    --brand:#3b5bdb; --brand-2:#5c7cfa; --brand-soft:#edf2ff;
+    --accent:#0ca678; --star:#f59f00; --danger:#e03131;
+    --shadow:0 1px 2px rgba(24,39,75,.04),0 8px 28px rgba(24,39,75,.06);
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    background:
+      radial-gradient(circle at 12% -8%,rgba(92,124,250,.16),transparent 34rem),
+      radial-gradient(circle at 92% 0%,rgba(12,166,120,.10),transparent 30rem),
+      var(--bg);
+    line-height:1.55;-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+
+  /* Header */
+  header{padding:38px 0 22px}
+  .brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand-mark{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--brand);letter-spacing:.2px}
+  .brand-mark .dot{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-size:15px;box-shadow:0 4px 12px rgba(59,91,219,.28)}
+  .top-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .mark-badge{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:#fff;background:linear-gradient(135deg,#3b5bdb,#0ca678);padding:6px 14px;border-radius:999px;box-shadow:0 4px 12px rgba(59,91,219,.22);letter-spacing:.2px}
+  .mark-badge .mk-dot{width:7px;height:7px;border-radius:50%;background:#ffe066;box-shadow:0 0 0 3px rgba(255,224,102,.28)}
+  .pill-link{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-2);background:var(--surface);border:1px solid var(--line);padding:6px 12px;border-radius:999px;transition:.15s}
+  .pill-link:hover{color:var(--brand);border-color:var(--brand-2);text-decoration:none;transform:translateY(-1px)}
+  h1{margin:20px 0 8px;font-size:clamp(26px,4vw,40px);line-height:1.2;letter-spacing:-.5px}
+  h1 .grad{background:linear-gradient(95deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .subtitle{margin:0;color:var(--ink-2);font-size:15px;max-width:760px}
+  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-width:110px;box-shadow:var(--shadow)}
+  .stat b{display:block;font-size:21px;line-height:1.2;color:var(--ink)}
+  .stat span{font-size:12px;color:var(--ink-3)}
+
+  /* Filter panel */
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-top:8px}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .panel-title{font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}
+  .panel-title .ico{color:var(--brand)}
+  .result-count{font-size:12.5px;color:var(--ink-2)}
+  .result-count b{color:var(--brand)}
+  .btn-reset{border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);border-radius:8px;padding:6px 12px;font-size:12.5px;cursor:pointer;transition:.15s;font:inherit}
+  .btn-reset:hover{border-color:var(--brand-2);color:var(--brand);background:var(--brand-soft)}
+  .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .field{display:flex;flex-direction:column;gap:5px;min-width:0}
+  .field label{font-size:12px;font-weight:600;color:var(--ink-2);display:flex;align-items:center;gap:5px}
+  .field select{
+    width:100%;height:39px;padding:0 11px;border:1px solid var(--line);border-radius:9px;
+    background:var(--surface-2);color:var(--ink);font-size:13px;font-family:inherit;outline:none;transition:.15s;cursor:pointer;
+  }
+  .field select:focus{border-color:var(--brand-2);background:#fff;box-shadow:0 0 0 3px rgba(92,124,250,.14)}
+
+  /* Table (desktop) */
+  .table-wrap{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+  .table-scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;min-width:940px}
+  thead th{
+    position:sticky;top:0;z-index:2;background:var(--surface-2);
+    text-align:left;font-size:12px;font-weight:700;color:var(--ink-2);
+    padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap;
+  }
+  thead th.sortable{cursor:pointer;user-select:none}
+  thead th.sortable:hover{color:var(--brand)}
+  th .th-in{display:inline-flex;align-items:center;gap:6px}
+  th .arrow{font-size:10px;color:var(--ink-3);display:inline-block;width:10px}
+  th.active .arrow{color:var(--brand)}
+  tbody td{padding:14px;border-bottom:1px solid var(--line-2);font-size:13px;vertical-align:top}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#f9fbff}
+  .repo-cell{min-width:210px}
+  .repo-name{font-weight:700;color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all}
+  .repo-owner{color:var(--ink-3)}
+  .src-line{margin-top:6px;font-size:11px}
+  .src-line a{color:var(--ink-3);display:inline-flex;align-items:center;gap:3px}
+  .src-line a:hover{color:var(--brand)}
+  .url-cell{max-width:170px}
+  .url-link{display:inline-flex;align-items:center;gap:5px;font-size:12px;word-break:break-all}
+  .url-badge{font-size:10px;padding:1px 6px;border-radius:999px;white-space:nowrap}
+  .url-badge.ok{background:#e6fcf5;color:#087f5b}
+  .url-badge.dead{background:#fff0f0;color:#c92a2a}
+  .desc-cell{min-width:280px;max-width:400px;color:var(--ink);line-height:1.6}
+  .stars-cell{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .stars-val{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:13.5px}
+  .stars-val .s-ico{color:var(--star)}
+  .type-cell{white-space:nowrap}
+  .type-badge{display:inline-block;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:7px;border:1px solid}
+  .type-模型{background:#f3f0ff;color:#6741d9;border-color:#e5dbff}
+  .type-框架{background:#e7f5ff;color:#1864ab;border-color:#d0ebff}
+  .type-工具库{background:#e6fcf5;color:#087f5b;border-color:#c3fae8}
+  .type-数据集{background:#fff9db;color:#a67900;border-color:#fff3bf}
+  .type-教程{background:#fff4e6;color:#d9480f;border-color:#ffe8cc}
+  .type-资源清单{background:#f8f0fc;color:#9c36b5;border-color:#f3d9fa}
+  .tags-cell{min-width:170px}
+  .tags{display:flex;flex-wrap:wrap;gap:5px}
+  .tag{font-size:11px;padding:2px 8px;border-radius:6px;background:var(--brand-soft);color:var(--brand);cursor:pointer;transition:.15s}
+  .tag:hover{background:var(--brand);color:#fff}
+  .rating-cell{white-space:nowrap}
+  .stars-ui{display:inline-flex;gap:1px;vertical-align:middle}
+  .stars-ui span{font-size:14px;color:#dee2e8}
+  .stars-ui span.on{color:var(--star)}
+  .rating-num{font-size:11px;color:var(--ink-3);margin-left:5px}
+
+  /* Cards (mobile) */
+  .cards{display:none;margin-top:14px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:12px}
+  .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .card .repo-name{font-size:13.5px}
+  .card .stars-val{font-size:14px}
+  .card-desc{margin:10px 0;font-size:13px;color:var(--ink);line-height:1.65}
+  .card-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+  .card-url{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;padding-top:2px}
+  .card-src{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:11px;color:var(--ink-3)}
+
+  .empty{text-align:center;padding:56px 20px;color:var(--ink-2)}
+  .empty .em-ico{font-size:38px;opacity:.5}
+  .empty h3{margin:10px 0 4px;font-size:16px;color:var(--ink)}
+  .empty p{margin:0;font-size:13px;color:var(--ink-3)}
+
+  /* Footer notes */
+  .notes{margin:22px 0 40px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;font-size:12.5px;color:var(--ink-2);box-shadow:var(--shadow)}
+  .notes h4{margin:0 0 10px;font-size:13px;color:var(--ink)}
+  .notes ul{margin:0;padding-left:18px}
+  .notes li{margin:5px 0}
+  .notes a{word-break:break-all}
+  .notes .warn{color:var(--danger);font-weight:600}
+
+  @media(max-width:760px){
+    header{padding:24px 0 14px}
+    .wrap{padding:0 14px}
+    .panel{padding:14px}
+    .filters{grid-template-columns:1fr;gap:10px}
+    .table-wrap{display:none}
+    .cards{display:block}
+    .stat{flex:1 1 calc(50% - 5px);min-width:0;padding:9px 12px}
+    .stat b{font-size:18px}
+    .panel-head{align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand-row">
+      <span class="brand-mark"><span class="dot">★</span> GitHub 开源项目精选</span>
+      <div class="top-links">
+        <span class="mark-badge"><span class="mk-dot"></span> 码科智能 Mark.AI</span>
+        <a class="pill-link" href="https://github.com/315386775/315386775.github.io" target="_blank" rel="noopener">⎇ 本仓库</a>
+      </div>
+    </div>
+    <h1>值得收藏的 <span class="grad">GitHub 开源项目精选</span></h1>
+    <p class="subtitle">从近期 AI 与工程实践中精选，从文章开头的真实痛点切入，给出「解决什么问题 + 最亮的点」。支持按项目类型、推荐指数、标签筛选，并可点击表头排序，适配桌面与手机。</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <section class="panel" aria-label="筛选面板">
+    <div class="panel-head">
+      <div class="panel-title"><span class="ico">⚙</span> 筛选</div>
+      <div class="result-count" id="resultCount"></div>
+      <button class="btn-reset" id="btnReset" type="button">↺ 清空筛选</button>
+    </div>
+    <div class="filters">
+      <div class="field">
+        <label for="fType">项目类型</label>
+        <select id="fType">
+          <option value="">全部类型</option>
+          <option>模型</option><option>框架</option><option>工具库</option>
+          <option>数据集</option><option>教程</option><option>资源清单</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fRating">推荐指数</label>
+        <select id="fRating">
+          <option value="0">全部</option>
+          <option value="1">≥ 1 分</option>
+          <option value="2">≥ 2 分</option>
+          <option value="3">≥ 3 分</option>
+          <option value="4">≥ 4 分</option>
+          <option value="5">5 分</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fTag">标签</label>
+        <select id="fTag"><option value="">全部标签</option></select>
+      </div>
+    </div>
+  </section>
+
+  <section class="table-wrap" aria-label="项目表格">
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th class="sortable" data-key="name"><span class="th-in">仓库名 <span class="arrow"></span></span></th>
+            <th class="sortable" data-key="url"><span class="th-in">项目地址 <span class="arrow"></span></span></th>
+            <th class="sortable" data-key="desc"><span class="th-in">一句话简介 <span class="arrow"></span></span></th>
+            <th class="sortable" data-key="stars" style="text-align:right"><span class="th-in">Stars <span class="arrow"></span></span></th>
+            <th class="sortable" data-key="type"><span class="th-in">项目类型 <span class="arrow"></span></span></th>
+            <th class="sortable" data-key="tags"><span class="th-in">标签 <span class="arrow"></span></span></th>
+            <th class="sortable" data-key="rating"><span class="th-in">推荐指数 <span class="arrow"></span></span></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div id="emptyTable" class="empty" style="display:none">
+      <div class="em-ico">🔍</div><h3>没有符合条件的项目</h3><p>试试放宽筛选条件，或点击「清空筛选」。</p>
+    </div>
+  </section>
+
+  <section class="cards" id="cards" aria-label="项目卡片"></section>
+
+  <section class="notes">
+    <h4>数据说明与来源</h4>
+    <ul>
+      <li>Stars 数为 <b>2026-12-23</b> 通过 GitHub 公开接口核对的快照，会随时间变化；「推荐指数」为个人主观评分（1–5 分）。</li>
+      <li><span class="warn">ccch1mneyyy/dsh-Go</span> 为原文给出的地址，目前返回 404（可能已改名或下架），Stars 按原文「3 小时破千星」记为约 1,000+，故标注「链接失效」；其余仓库地址均已核实可访问。</li>
+      <li>内容整合自码科智能 Mark.AI 的 5 篇文章：
+        <a href="https://mp.weixin.qq.com/s/A72FlvADLFxCMr3ZKfeT8g" target="_blank" rel="noopener">OpenCodeReview</a> ·
+        <a href="https://mp.weixin.qq.com/s/LLDSu840Pb7f5ptckHntEQ" target="_blank" rel="noopener">DSH Go</a> ·
+        <a href="https://mp.weixin.qq.com/s/dV7bI1yHxQKQskOUvSRQBQ" target="_blank" rel="noopener">PhoneBox</a> ·
+        <a href="https://mp.weixin.qq.com/s/_hOm5iwdVlS-P9cEdfO4Qg" target="_blank" rel="noopener">PaddleOCR-VL-1.8</a> ·
+        <a href="https://mp.weixin.qq.com/s/Ar1ozd3_1Xs7GaLfowsBZA" target="_blank" rel="noopener">OpenEmbed</a>
+      </li>
+    </ul>
+  </section>
+</div>
+
+<script>
+const PROJECTS = [
+  {
+    name: "alibaba/open-code-review",
+    url: "https://github.com/alibaba/open-code-review",
+    desc: "通用 AI 编码 Agent 审代码总漏审、上下文不全、评论行号还对不准，又费 Token？阿里开源内部用了两年的专用审查工具：确定性筛改动文件 + 独立定位反思，Token 只花通用 Agent 的 1/9。",
+    stars: 60213, starsApprox: false, dead: false,
+    type: "工具库",
+    tags: ["AI 代码审查", "Agent Skills"],
+    rating: 5,
+    source: "https://mp.weixin.qq.com/s/A72FlvADLFxCMr3ZKfeT8g",
+    sourceTitle: "阿里开源 AI 代码审查工具"
+  },
+  {
+    name: "ccch1mneyyy/dsh-Go",
+    url: "https://github.com/ccch1mneyyy/dsh-Go",
+    desc: "AI Agent 一离开电脑就没法看进度、点审批、中途插话？有人把 DeepSeek Harness 塞进安卓手机，远程模式下电脑干活、手机看工具调用并随时接管，通勤路上也能用。",
+    stars: 1000, starsApprox: true, dead: true,
+    type: "工具库",
+    tags: ["AI Agent", "移动端"],
+    rating: 4,
+    source: "https://mp.weixin.qq.com/s/LLDSu840Pb7f5ptckHntEQ",
+    sourceTitle: "DSH Go 实测"
+  },
+  {
+    name: "ersinkoc/phonebox",
+    url: "https://github.com/ersinkoc/phonebox",
+    desc: "抽屉里退役的安卓机屏幕完好却没用，守着电脑等 AI 批准命令又脱不开身？PhoneBox 让旧手机变常驻桌面的触控副屏，免账号无云端，手机一点即可 Allow/Deny 并监控电脑状态。",
+    stars: 19333, starsApprox: false, dead: false,
+    type: "工具库",
+    tags: ["旧物利用", "桌面副屏"],
+    rating: 5,
+    source: "https://mp.weixin.qq.com/s/dV7bI1yHxQKQskOUvSRQBQ",
+    sourceTitle: "旧安卓机变桌面副屏"
+  },
+  {
+    name: "PaddlePaddle/PaddleOCR",
+    url: "https://github.com/PaddlePaddle/PaddleOCR",
+    desc: "文档解析基准快到顶，可拍照拍歪、纸皱、表格跨页一到真实场景就认不出？PaddleOCR-VL-1.8 专治几何变形与复杂表格、公式重建，单张 A100 每秒 4.34 页，四项基准测试第一。",
+    stars: 94881, starsApprox: false, dead: false,
+    type: "模型",
+    tags: ["OCR", "文档解析"],
+    rating: 5,
+    source: "https://mp.weixin.qq.com/s/_hOm5iwdVlS-P9cEdfO4Qg",
+    sourceTitle: "PaddleOCR-VL-1.8 升级"
+  },
+  {
+    name: "UCSC-VLAA/OpenEmbed",
+    url: "https://github.com/UCSC-VLAA/OpenEmbed",
+    desc: "工业界多模态嵌入模型要么只给 API、要么只放权重，后训练数据和配方都当护城河？UCSC 把 0.8B–9B 模型的权重、109 个后训练数据集与代码全开源，仅 64 维即超越 Qwen3-VL-Embedding。",
+    stars: 70, starsApprox: false, dead: false,
+    type: "模型",
+    tags: ["多模态", "跨模态检索"],
+    rating: 4,
+    source: "https://mp.weixin.qq.com/s/Ar1ozd3_1Xs7GaLfowsBZA",
+    sourceTitle: "OpenEmbed 全开源"
+  }
+];
+
+const state = { sortKey: "rating", sortDir: -1 };
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("en-US");
+
+function starHTML(r){
+  return '<span class="stars-ui" aria-label="'+r+' 分">'+[1,2,3,4,5].map(i=>'<span class="'+(i<=r?'on':'')+'">★</span>').join('')+'</span>';
+}
+function repoHTML(name){
+  const i = name.indexOf('/');
+  return '<span class="repo-owner">'+name.slice(0,i+1)+'</span>'+name.slice(i+1);
+}
+function tagsHTML(tags){
+  return '<div class="tags">'+tags.map(t=>'<span class="tag" data-tag="'+t+'">'+t+'</span>').join('')+'</div>';
+}
+function srcHTML(p){
+  return '<div class="src-line">来源：<a href="'+p.source+'" target="_blank" rel="noopener">↗ '+p.sourceTitle+'</a></div>';
+}
+function starsValHTML(p){
+  return '<span class="stars-val"><span class="s-ico">★</span>'+(p.starsApprox?'≈':'')+fmt(p.stars)+(p.starsApprox?'+':'')+'</span>';
+}
+function urlHTML(p){
+  return '<a class="url-link" href="'+p.url+'" target="_blank" rel="noopener">↗ '+p.url.replace('https://','')+'</a>'+
+    '<br><span class="url-badge '+(p.dead?'dead':'ok')+'">'+(p.dead?'链接失效':'可访问')+'</span>';
+}
+
+function buildTagOptions(){
+  const all = [...new Set(PROJECTS.flatMap(p=>p.tags))].sort((a,b)=>a.localeCompare(b,'zh-CN'));
+  $("fTag").innerHTML = '<option value="">全部标签</option>' + all.map(t=>'<option>'+t+'</option>').join('');
+}
+
+function getFiltered(){
+  const type = $("fType").value;
+  const rating = Number($("fRating").value || 0);
+  const tag = $("fTag").value;
+  let list = PROJECTS.filter(p=>{
+    if(type && p.type !== type) return false;
+    if(p.rating < rating) return false;
+    if(tag && !p.tags.includes(tag)) return false;
+    return true;
+  });
+  const k = state.sortKey, d = state.sortDir;
+  list.sort((a,b)=>{
+    const va = (k==='tags') ? a.tags.join(' ') : a[k];
+    const vb = (k==='tags') ? b.tags.join(' ') : b[k];
+    const c = (typeof va==='number') ? (va-vb) : String(va).localeCompare(String(vb),'zh-CN');
+    return c*d;
+  });
+  return list;
+}
+
+function render(){
+  const list = getFiltered();
+  $("resultCount").innerHTML = '显示 <b>'+list.length+'</b> / 共 '+PROJECTS.length+' 个项目';
+
+  const totalStars = PROJECTS.reduce((s,p)=>s+p.stars,0);
+  const tagCount = new Set(PROJECTS.flatMap(p=>p.tags)).size;
+  $("stats").innerHTML =
+    '<div class="stat"><b>'+PROJECTS.length+'</b><span>精选项目</span></div>'+
+    '<div class="stat"><b>'+fmt(totalStars)+'+</b><span>累计 Stars</span></div>'+
+    '<div class="stat"><b>'+tagCount+'</b><span>技术标签</span></div>'+
+    '<div class="stat"><b>'+new Set(PROJECTS.map(p=>p.type)).size+'</b><span>项目类型</span></div>';
+
+  document.querySelectorAll('thead th.sortable').forEach(th=>{
+    const active = th.dataset.key===state.sortKey;
+    th.classList.toggle('active',active);
+    th.querySelector('.arrow').textContent = active ? (state.sortDir===1?'▲':'▼') : '⇅';
+  });
+
+  $("tbody").innerHTML = list.map(p=>
+    '<tr>'+
+      '<td class="repo-cell"><div class="repo-name">'+repoHTML(p.name)+'</div>'+srcHTML(p)+'</td>'+
+      '<td class="url-cell">'+urlHTML(p)+'</td>'+
+      '<td class="desc-cell">'+p.desc+'</td>'+
+      '<td class="stars-cell">'+starsValHTML(p)+'</td>'+
+      '<td class="type-cell"><span class="type-badge type-'+p.type+'">'+p.type+'</span></td>'+
+      '<td class="tags-cell">'+tagsHTML(p.tags)+'</td>'+
+      '<td class="rating-cell">'+starHTML(p.rating)+'<span class="rating-num">'+p.rating+'.0</span></td>'+
+    '</tr>'
+  ).join('');
+  $("emptyTable").style.display = list.length ? 'none' : 'block';
+
+  $("cards").innerHTML = list.length ? list.map(p=>
+    '<div class="card">'+
+      '<div class="card-top"><div class="repo-name">'+repoHTML(p.name)+'</div>'+starsValHTML(p)+'</div>'+
+      '<p class="card-desc">'+p.desc+'</p>'+
+      '<div class="card-meta"><span class="type-badge type-'+p.type+'">'+p.type+'</span>'+tagsHTML(p.tags)+'</div>'+
+      '<div class="card-url">'+urlHTML(p)+'</div>'+
+      '<div class="card-src">来源：<a href="'+p.source+'" target="_blank" rel="noopener">↗ '+p.sourceTitle+'</a></div>'+
+      '<div style="margin-top:8px">'+starHTML(p.rating)+'<span class="rating-num">推荐 '+p.rating+'.0 / 5</span></div>'+
+    '</div>'
+  ).join('') : '<div class="empty"><div class="em-ico">🔍</div><h3>没有符合条件的项目</h3><p>试试放宽筛选条件，或点击「清空筛选」。</p></div>';
+
+  $("fTag").value = $("fTag").value; // keep selected option
+}
+
+document.querySelectorAll('thead th.sortable').forEach(th=>th.addEventListener('click',()=>{
+  const k = th.dataset.key;
+  if(state.sortKey===k) state.sortDir *= -1;
+  else { state.sortKey = k; state.sortDir = (k==='stars'||k==='rating') ? -1 : 1; }
+  render();
+}));
+
+['fType','fRating','fTag'].forEach(id=>$(id).addEventListener('change',render));
+document.addEventListener('click',e=>{
+  const t = e.target.closest('.tag');
+  if(t && t.dataset.tag){ $("fTag").value = t.dataset.tag; render(); }
+});
+$("btnReset").addEventListener('click',()=>{
+  $("fType").value=''; $("fRating").value='0'; $("fTag").value='';
+  state.sortKey='rating'; state.sortDir=-1; render();
+});
+
+buildTagOptions();
+render();
+</script>
+</body>
+</html>
