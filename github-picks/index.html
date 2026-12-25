@@ -12,8 +12,24 @@
     --line:#e5eaf3; --line-2:#eef2f8;
     --brand:#3b5bdb; --brand-2:#5c7cfa; --brand-soft:#edf2ff;
     --accent:#0ca678; --star:#f59f00; --danger:#e03131;
+    --hover:#f9fbff; --fav-off:#d8dfe9; --star-off:#dee2e8;
     --shadow:0 1px 2px rgba(24,39,75,.04),0 8px 28px rgba(24,39,75,.06);
     --radius:14px;
+  }
+  html[data-theme="dark"]{
+    --bg:#0e1320; --surface:#171e2e; --surface-2:#1e273a;
+    --ink:#e9eef8; --ink-2:#a7b3cc; --ink-3:#74819c;
+    --line:#2b3652; --line-2:#222c42;
+    --brand:#7c9bff; --brand-2:#9bb3ff; --brand-soft:#1e2a4c;
+    --accent:#20c997; --star:#fcc419; --danger:#ff6b6b;
+    --hover:#1e2a42; --fav-off:#3b4763; --star-off:#3b4763;
+    --shadow:0 1px 2px rgba(0,0,0,.28),0 8px 28px rgba(0,0,0,.34);
+  }
+  html[data-theme="dark"] body{
+    background:
+      radial-gradient(circle at 12% -8%,rgba(124,155,255,.13),transparent 34rem),
+      radial-gradient(circle at 92% 0%,rgba(32,201,151,.08),transparent 30rem),
+      var(--bg);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -36,16 +52,21 @@
   .brand-mark{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:var(--brand);letter-spacing:.2px}
   .brand-mark .dot{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--brand),var(--brand-2));display:grid;place-items:center;color:#fff;font-size:15px;box-shadow:0 4px 12px rgba(59,91,219,.28)}
   .top-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .theme-btn{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 13px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;font-size:12.5px;font-weight:600;font-family:inherit;cursor:pointer;transition:.15s;box-shadow:var(--shadow)}
+  .theme-btn:hover{border-color:var(--brand-2);color:var(--brand)}
+  .theme-btn .th-ico{font-size:14px;line-height:1}
   .mark-badge{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:#fff;background:linear-gradient(135deg,#3b5bdb,#0ca678);padding:7px 15px;border-radius:999px;box-shadow:0 4px 12px rgba(59,91,219,.22);letter-spacing:.2px;border:none;cursor:pointer;font-family:inherit;transition:.15s}
   .mark-badge:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(59,91,219,.32)}
   .mark-badge .mk-dot{width:7px;height:7px;border-radius:50%;background:#ffe066;box-shadow:0 0 0 3px rgba(255,224,102,.28)}
   h1{margin:20px 0 8px;font-size:clamp(26px,4vw,40px);line-height:1.2;letter-spacing:-.5px}
   h1 .grad{background:linear-gradient(95deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
   .subtitle{margin:0;color:var(--ink-2);font-size:15px;max-width:760px}
-  .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-  .stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px;min-width:110px;box-shadow:var(--shadow)}
-  .stat b{display:block;font-size:21px;line-height:1.2;color:var(--ink)}
-  .stat span{font-size:12px;color:var(--ink-3)}
+
+  /* 统计条：融入筛选面板底部 */
+  .stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line-2)}
+  .stat{display:inline-flex;align-items:baseline;gap:6px;background:var(--surface-2);border:1px solid var(--line-2);border-radius:9px;padding:7px 13px}
+  .stat b{font-size:16px;line-height:1.2;color:var(--brand);font-variant-numeric:tabular-nums}
+  .stat span{font-size:12px;color:var(--ink-2)}
 
   /* Filter panel */
   .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-top:8px}
@@ -63,7 +84,7 @@
     width:100%;height:39px;padding:0 11px;border:1px solid var(--line);border-radius:9px;
     background:var(--surface-2);color:var(--ink);font-size:13px;font-family:inherit;outline:none;transition:.15s;cursor:pointer;
   }
-  .field select:focus{border-color:var(--brand-2);background:#fff;box-shadow:0 0 0 3px rgba(92,124,250,.14)}
+  .field select:focus{border-color:var(--brand-2);background:var(--surface);box-shadow:0 0 0 3px rgba(92,124,250,.14)}
 
   /* Table (desktop) */
   .table-wrap{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
@@ -81,12 +102,12 @@
   th.active .arrow{color:var(--brand)}
   tbody td{padding:14px;border-bottom:1px solid var(--line-2);font-size:13px;vertical-align:top}
   tbody tr:last-child td{border-bottom:none}
-  tbody tr:hover{background:#f9fbff}
+  tbody tr:hover{background:var(--hover)}
   .repo-cell{min-width:220px}
   .repo-line{display:flex;align-items:center;gap:6px}
   .repo-name{font-weight:700;color:var(--ink);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;word-break:break-all}
   .repo-owner{color:var(--ink-3)}
-  .fav-btn{border:none;background:none;cursor:pointer;font-size:18px;line-height:1;color:#d8dfe9;padding:0 3px;transition:.15s;flex-shrink:0}
+  .fav-btn{border:none;background:none;cursor:pointer;font-size:18px;line-height:1;color:var(--fav-off);padding:0 3px;transition:.15s;flex-shrink:0}
   .fav-btn:hover{color:var(--star);transform:scale(1.18)}
   .fav-btn.on{color:var(--star);text-shadow:0 0 8px rgba(245,159,0,.35)}
   .src-line{margin-top:6px;font-size:11px}
@@ -112,7 +133,7 @@
   .tag:hover{background:var(--brand);color:#fff}
   .rating-cell{white-space:nowrap}
   .stars-ui{display:inline-flex;gap:1px;vertical-align:middle}
-  .stars-ui span{font-size:14px;color:#dee2e8}
+  .stars-ui span{font-size:14px;color:var(--star-off)}
   .stars-ui span.on{color:var(--star)}
   .rating-num{font-size:11px;color:var(--ink-3);margin-left:5px}
 
@@ -159,9 +180,17 @@
   .wx-modal{border:none;border-radius:18px;padding:22px 22px 18px;background:#fff;box-shadow:0 24px 60px rgba(20,30,60,.28);max-width:min(90vw,380px);width:100%;text-align:center;position:relative}
   .wx-modal::backdrop{background:rgba(15,23,42,.58);backdrop-filter:blur(3px)}
   .wx-modal img{width:100%;height:auto;display:block;border-radius:10px}
-  .wx-caption{margin-top:14px;font-weight:800;font-size:16px;color:var(--ink);letter-spacing:.6px}
+  .wx-caption{margin-top:14px;font-weight:800;font-size:16px;color:#1b2436;letter-spacing:.6px}
   .wx-close{position:absolute;top:10px;right:12px;border:none;background:rgba(0,0,0,.07);color:#555;width:30px;height:30px;border-radius:50%;font-size:19px;line-height:1;cursor:pointer}
   .wx-close:hover{background:rgba(0,0,0,.15)}
+
+  /* 深色模式下的类型徽章 */
+  html[data-theme="dark"] .type-模型{background:#2c2449;color:#c9a8ff;border-color:#453670}
+  html[data-theme="dark"] .type-框架{background:#152d47;color:#74c0fc;border-color:#22456b}
+  html[data-theme="dark"] .type-工具库{background:#12362d;color:#63e6be;border-color:#1c5343}
+  html[data-theme="dark"] .type-数据集{background:#3a3113;color:#ffd43b;border-color:#56481c}
+  html[data-theme="dark"] .type-教程{background:#3d2716;color:#ffa94d;border-color:#5d3b21}
+  html[data-theme="dark"] .type-资源清单{background:#352040;color:#e599f7;border-color:#4f2f5e}
 
   @media(max-width:760px){
     header{padding:24px 0 14px}
@@ -170,11 +199,14 @@
     .filters{grid-template-columns:1fr;gap:10px}
     .table-wrap{display:none}
     .cards{display:block}
-    .stat{flex:1 1 calc(50% - 5px);min-width:0;padding:9px 12px}
-    .stat b{font-size:18px}
+    .stat{flex:1 1 calc(50% - 4px);justify-content:center;padding:7px 10px}
+    .stat b{font-size:16px}
     .panel-head{align-items:flex-start}
   }
 </style>
+<script>
+  try{ if(localStorage.getItem('markai_gp_theme_v1')==='dark') document.documentElement.setAttribute('data-theme','dark'); }catch(e){}
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -182,17 +214,17 @@
     <div class="brand-row">
       <span class="brand-mark"><span class="dot">★</span> GitHub 开源项目精选</span>
       <div class="top-links">
+        <button class="theme-btn" id="themeBtn" type="button" title="切换浅色 / 深色背景"><span class="th-ico" id="themeIco">☀</span> <span id="themeTxt">浅色</span></button>
         <button class="mark-badge" id="markBtn" type="button" title="联系小助手"><span class="mk-dot"></span> 码科智能 Mark.AI</button>
       </div>
     </div>
     <h1>值得收藏的 <span class="grad">GitHub 开源项目精选</span></h1>
     <p class="subtitle">前沿技术与AI产品一箩筐！盘点那些好用、好玩、有趣的开源项目！</p>
-    <div class="stats" id="stats"></div>
   </header>
 
   <section class="panel" aria-label="筛选面板">
     <div class="panel-head">
-      <div class="panel-title"><span class="ico">⚙</span> 筛选</div>
+      <div class="panel-title"><span class="ico">⚙</span> 筛选与概览</div>
       <div class="result-count" id="resultCount"></div>
       <button class="btn-reset" id="btnReset" type="button">↺ 清空筛选</button>
     </div>
@@ -229,6 +261,7 @@
         </select>
       </div>
     </div>
+    <div class="stats" id="stats"></div>
   </section>
 
   <section class="table-wrap" aria-label="项目表格">
@@ -641,6 +674,20 @@ const modal = $("wechatModal");
 $("markBtn").addEventListener('click',()=>{ if(modal.showModal) modal.showModal(); else modal.setAttribute('open',''); });
 $("wxClose").addEventListener('click',()=>modal.close());
 modal.addEventListener('click',e=>{ if(e.target===modal) modal.close(); });
+
+/* 浅色 / 深色主题切换（按设备本地保存） */
+const THEME_KEY = 'markai_gp_theme_v1';
+function applyTheme(dark){
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+  $("themeIco").textContent = dark ? '🌙' : '☀';
+  $("themeTxt").textContent = dark ? '深色' : '浅色';
+  $("themeBtn").title = dark ? '切换到浅色背景' : '切换到深色背景';
+  try{ localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light'); }catch(e){}
+}
+applyTheme(document.documentElement.getAttribute('data-theme') === 'dark');
+$("themeBtn").addEventListener('click',()=>{
+  applyTheme(document.documentElement.getAttribute('data-theme') !== 'dark');
+});
 
 buildTagOptions();
 render();
