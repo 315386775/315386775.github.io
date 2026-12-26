@@ -306,7 +306,7 @@
   <section class="notes">
     <h4>数据说明</h4>
     <ul>
-      <li>Stars 数为 <b>2026-12-24</b> 通过 GitHub 公开接口核对的快照，统一以 k 为单位，会随时间变化；「推荐指数」为个人主观评分（1–5 分）。</li>
+      <li>Stars 数为 <b>2026-12-26</b> 通过 GitHub 公开接口核对的快照，统一以 k 为单位，会随时间变化；「推荐指数」为个人主观评分（1–5 分）。</li>
       <li>点仓库名前的 ☆ 即可收藏。「收藏」按本机设备标识保存在浏览器本地存储（localStorage，并备份到 Cookie），无需登录，反复打开不会重置；换设备或清除浏览器数据后不会同步。</li>
     </ul>
   </section>
@@ -460,6 +460,237 @@ const PROJECTS = [
     tags: ["病理AI", "基础模型"],
     rating: 4,
     own: true
+  },
+  {
+    name: "datalab-to/chandra",
+    url: "https://github.com/datalab-to/chandra",
+    desc: "Surya、Marker 的分块流水线一遇复杂表格、手写、公式就漏细节？原作者团队新开源布局感知 OCR 模型 Chandra，整页保留结构转 HTML/Markdown/JSON，连复选框与手写都能重建，H100 每秒 4 页。",
+    stars: 12905,
+    type: "模型",
+    tags: ["OCR", "文档解析"],
+    rating: 5,
+    source: "https://mp.weixin.qq.com/s/Bzn0bWODrrv3svDHMSYBuQ",
+    sourceTitle: "Chandra 文档解析"
+  },
+  {
+    name: "Tencent-Hunyuan/HunyuanOCR",
+    url: "https://github.com/Tencent-Hunyuan/HunyuanOCR",
+    desc: "现有 OCR 专家模型只做文档解析，古籍、多语言翻译、视频字幕、多图问答都顾不上？腾讯混元开源 0.5B 端到端 HunyuanOCR-1.5，DFlash 推测解码让单页延迟仅 1.4 秒、提速 6.37 倍，消费级显卡甚至 CPU 都能跑。",
+    stars: 2112,
+    type: "模型",
+    tags: ["OCR", "文档解析"],
+    rating: 5,
+    source: "https://mp.weixin.qq.com/s/lCJ4Jpf4kVl7qCNYKwVO0Q",
+    sourceTitle: "HunyuanOCR-1.5"
+  },
+  {
+    name: "Topdu/OpenOCR",
+    url: "https://github.com/Topdu/OpenOCR",
+    desc: "PP-OCR 部署简单却难认复杂排版、手写与密集小字，而 2B 大模型 OCR 又慢几十倍？复旦开源 50M 参数 OpenOCRv2，AR/CTC 双识别器可选，精度领先且处理速率比 VLM 快数十倍。",
+    stars: 1541,
+    type: "模型",
+    tags: ["OCR", "端侧部署"],
+    rating: 4,
+    source: "https://mp.weixin.qq.com/s/WMXedhkI2nMem8-lxgAVDg",
+    sourceTitle: "复旦 OpenOCRv2"
+  },
+  {
+    name: "studio-dots-ai/dots.mocr",
+    url: "https://github.com/studio-dots-ai/dots.mocr",
+    desc: "文档里的图表、公式、示意图、UI 元素只能当图片看没法编辑？小红书开源多模态 OCR 模型 dots.mocr，把文档中一切元素转成可重用、可编辑、可渲染的表示。",
+    stars: 432,
+    type: "模型",
+    tags: ["OCR", "文档解析"],
+    rating: 4,
+    source: "https://mp.weixin.qq.com/s/lCJ4Jpf4kVl7qCNYKwVO0Q",
+    sourceTitle: "小红书 dots.mocr"
+  },
+  {
+    name: "CVHub520/X-AnyLabeling",
+    url: "https://github.com/CVHub520/X-AnyLabeling",
+    desc: "标注工具要么功能窄、要么不支持自定义模型、要么只能云端跑，人工拉框几张就头秃？X-AnyLabeling 把 100+ SOTA 模型塞进跨平台桌面端，本地推理、模型先标人工再改，从 2D 图像到 3D 点云全覆盖。",
+    stars: 11220,
+    type: "工具库",
+    tags: ["数据标注", "多模态"],
+    rating: 5,
+    source: "https://mp.weixin.qq.com/s/qQQ_0XjGPR0H2IVgnB2uCQ",
+    sourceTitle: "X-AnyLabeling"
+  },
+  {
+    name: "AlexBodner/How_Much_VRAM",
+    url: "https://github.com/AlexBodner/How_Much_VRAM",
+    desc: "想跑个 7B 模型却不知道显卡够不够、量化能省多少显存？How Much VRAM 上传模型参数并设好 batchsize、优化器与量化方式，即可估算训练与推理所需显存，先定硬件再动手。",
+    stars: 102,
+    type: "工具库",
+    tags: ["显存估算", "工具"],
+    rating: 3,
+    source: "https://mp.weixin.qq.com/s/TNNmkz12ssv8GlCEAr1yyQ",
+    sourceTitle: "How Much VRAM"
+  },
+  {
+    name: "microsoft/AI-For-Beginners",
+    url: "https://github.com/microsoft/AI-For-Beginners",
+    desc: "想系统入门 AI 却被数学与代码劝退？微软开源 12 周 24 节零基础通识课，从神经网络、计算机视觉到多智能体与遗传算法，每节配动手实验，免费自学。",
+    stars: 72218,
+    type: "教程",
+    tags: ["AI 教程", "入门"],
+    rating: 5,
+    source: "https://mp.weixin.qq.com/s/53fbUrGjalbB2pagnsMPrA",
+    sourceTitle: "微软 AI-For-Beginners"
+  },
+  {
+    name: "microsoft/generative-ai-for-beginners",
+    url: "https://github.com/microsoft/generative-ai-for-beginners",
+    desc: "想从零搭出聊天、图像生成、低代码 AI 应用却不知从何下手？微软开源 21 节生成式 AI 课程，用 Python/TypeScript 讲透 RAG、微调 LLM 与应用构建，学完即能落地。",
+    stars: 126006,
+    type: "教程",
+    tags: ["生成式AI", "AI 教程"],
+    rating: 5,
+    source: "https://mp.weixin.qq.com/s/53fbUrGjalbB2pagnsMPrA",
+    sourceTitle: "微软生成式 AI 课程"
+  },
+  {
+    name: "microsoft/mcp-for-beginners",
+    url: "https://github.com/microsoft/mcp-for-beginners",
+    desc: "想让 AI 从「只会聊天」变成能调文件、查日历的「万能工具箱」，却不懂 MCP 协议？微软开源 MCP-For-Beginners，含 C#/Java/TS/Python 示例，手把手教写第一个 MCP 服务器并接入 AI 工作流。",
+    stars: 17944,
+    type: "教程",
+    tags: ["MCP", "AI 教程"],
+    rating: 5,
+    source: "https://mp.weixin.qq.com/s/53fbUrGjalbB2pagnsMPrA",
+    sourceTitle: "微软 MCP 课程"
+  },
+  {
+    name: "AtlasAnalyticsLab/MOOZY",
+    url: "https://github.com/AtlasAnalyticsLab/MOOZY",
+    desc: "病理基础模型只盯单个图像块、把多张切片当无序集合，丢掉切片间关键诊断信号？康考迪亚与 Mila 开源以患者为中心的 MOOZY，仅 85.77M 参数在 8 项任务上全面超越 TITAN、PRISM。",
+    stars: 37,
+    type: "模型",
+    tags: ["病理AI", "基础模型"],
+    rating: 4,
+    source: "https://mp.weixin.qq.com/s/P-MP4Js3G1Bl9Fjo1_3epQ",
+    sourceTitle: "病理大模型 MOOZY"
+  },
+  {
+    name: "genbio-ai/genbio-pathfm",
+    url: "https://github.com/genbio-ai/genbio-pathfm",
+    desc: "病理模型一味堆私有数据、跨医院跨扫描仪就掉精度，还无法复现？GenBio-PathFM 只用公开数据，靠筛选高信息量图块与 JEDI 两阶段训练，1/5 数据量登顶三大基准并超越 UNI2-H。",
+    stars: 45,
+    type: "模型",
+    tags: ["病理AI", "基础模型"],
+    rating: 4,
+    source: "https://mp.weixin.qq.com/s/a0DGr-sZVvZWZK_qpM3F8g",
+    sourceTitle: "GenBio-PathFM"
+  },
+  {
+    name: "google-ai-edge/gallery",
+    url: "https://github.com/google-ai-edge/gallery",
+    desc: "手机离线大模型只能聊天，想生成结构化数据、调工具或看图问答就得回云端？谷歌开源 AI Edge Gallery，由 Gemma 4 E2B/E4B 驱动，手机离线跑多模态、语音转录与智能体技能，iOS/Android 直装。",
+    stars: 25900,
+    type: "工具库",
+    tags: ["端侧部署", "多模态"],
+    rating: 5,
+    source: "https://mp.weixin.qq.com/s/ZEcjIv8g3p2-kIt0YmNeOg",
+    sourceTitle: "谷歌 AI Edge Gallery"
+  },
+  {
+    name: "Amshaker/Mobile-O",
+    url: "https://github.com/Amshaker/Mobile-O",
+    desc: "统一多模态「理解+生成」动辄 7B 只能困在云端，每张图都要上传隐私？Mobile-O 把双料能力压进 1.6B，iPhone 17 Pro 上 3 秒出 512×512 图、0.3 秒出视觉描述，端侧实时运行。",
+    stars: 163,
+    type: "模型",
+    tags: ["端侧部署", "多模态"],
+    rating: 5,
+    source: "https://mp.weixin.qq.com/s/dL84akpPQXNDbGAJ-0R85g",
+    sourceTitle: "Mobile-O 端侧统一多模态"
+  },
+  {
+    name: "fabiotosi92/ZipDepth",
+    url: "https://github.com/fabiotosi92/ZipDepth",
+    desc: "大模型零样本深度估计精度高却跑不动嵌入式，轻量模型能实时又怕跨域掉点？ZipDepth 从 Depth Anything 蒸馏出 610 万参数，15W 的 Jetson Orin NX 上跑到 77 FPS，零样本泛化兼得。",
+    stars: 418,
+    type: "模型",
+    tags: ["深度估计", "端侧部署"],
+    rating: 4,
+    source: "https://mp.weixin.qq.com/s/84awv5gqCrNQ_kUsQaic7Q",
+    sourceTitle: "ZipDepth 端侧深度估计"
+  },
+  {
+    name: "sakusaku3939/Ref-YOLO-World",
+    url: "https://github.com/sakusaku3939/Ref-YOLO-World",
+    desc: "YOLO-World 只能聚合单一文本特征，「穿黑衣服戴墨镜的人」这类带属性位置的指令就失效？Ref-YOLO-World 在 neck/head 注入逐 token 文本并跨帧复用，CoreML 上 iPhone 15 Pro 达 15.73 FPS。",
+    stars: 13,
+    type: "模型",
+    tags: ["视觉定位", "端侧部署"],
+    rating: 3,
+    source: "https://mp.weixin.qq.com/s/P2nenIyBcS_AcLbxGsyL6w",
+    sourceTitle: "Ref-YOLO-World"
+  },
+  {
+    name: "ajhamdi/llmseg-code",
+    url: "https://github.com/ajhamdi/llmseg-code",
+    desc: "让大模型输出像素级掩码通常要接分割头微调训练？LLMSeg 用通用 VLM 免训练完成文本提示分割，输出 B 样条控制点再确定性光栅化并自精修，长句推理分割超越 SAM3。",
+    stars: 60,
+    type: "工具库",
+    tags: ["图像分割", "Agent"],
+    rating: 4,
+    source: "https://mp.weixin.qq.com/s/Jeqx2SuXLF9Y4qxZtG1grA",
+    sourceTitle: "LLMSeg 免训练分割"
+  },
+  {
+    name: "Intellindust-AI-Lab/GTR",
+    url: "https://github.com/Intellindust-AI-Lab/GTR",
+    desc: "自注意力视觉骨干精度好但分辨率翻倍计算量涨 16 倍，边缘难跑？滴滴与中科院开源线性复杂度骨干 GTR，四方向循环扫描配专用 CUDA 算子，RTX 4090 延迟仅 1.9ms、通吃六大密集任务。",
+    stars: 201,
+    type: "模型",
+    tags: ["视觉骨干", "密集预测"],
+    rating: 4,
+    source: "https://mp.weixin.qq.com/s/-eUBpJ7_jzi7mLnqACAKKQ",
+    sourceTitle: "滴滴 GTR 视觉骨干"
+  },
+  {
+    name: "gong208/SAM-V",
+    url: "https://github.com/gong208/SAM-V",
+    desc: "换个视角 SAM 就不认识同一个物体，机器人抓取瞬间失效？Meta 开源 SAM-V，在掩码解码前注入 VGGT 多视图几何先验，无需类别列表即可跨视角一致分割同一实例。",
+    stars: 74,
+    type: "模型",
+    tags: ["图像分割", "多视图"],
+    rating: 4,
+    source: "https://mp.weixin.qq.com/s/ukvXXgnPKyCEpnGDzzQtog",
+    sourceTitle: "Meta SAM-V"
+  },
+  {
+    name: "huawei-bayerlab/marigold-v2",
+    url: "https://github.com/huawei-bayerlab/marigold-v2",
+    desc: "单目深度估计总把毛发、树枝等细节糊掉，也看不穿玻璃后的几何？华为 Marigold V2 改造 Qwen-Image-Edit，用生成式先验还原胡须绒毛与穿透深度，五大基准提升 16–26%。",
+    stars: 1003,
+    type: "模型",
+    tags: ["深度估计", "扩散模型"],
+    rating: 5,
+    source: "https://mp.weixin.qq.com/s/cYC99hL79RBwi9cXUJ1M1w",
+    sourceTitle: "华为 Marigold V2"
+  },
+  {
+    name: "Tencent/YOLO-Master",
+    url: "https://github.com/Tencent/YOLO-Master",
+    desc: "给新场景微调 YOLO 要混历史数据全量重训，耗时又易遗忘？腾讯开源 YOLO-PEFT，把 LoRA 安全插入 CNN 式 YOLO，精度反超全量微调（YOLO11s +7.1）、显存直降 43.9%。",
+    stars: 818,
+    type: "工具库",
+    tags: ["目标检测", "参数高效微调"],
+    rating: 5,
+    source: "https://mp.weixin.qq.com/s/yZ_RlAT19FXtyfmsNNEaTA",
+    sourceTitle: "腾讯 YOLO-PEFT"
+  },
+  {
+    name: "roboflow/rf-detr",
+    url: "https://github.com/roboflow/rf-detr",
+    desc: "YOLO-Pose 只认人这类固定类别，车牌角点、手术刀尖端就得手动调参？Roboflow 开源 RF-DETR Keypoint，任意类别与数量关键点、自校准容差并给出每点不确定性，COCO 精度速度均超 YOLO26x-pose。",
+    stars: 10431,
+    type: "模型",
+    tags: ["关键点检测", "目标检测"],
+    rating: 5,
+    source: "https://mp.weixin.qq.com/s/jBFH8R2HOOgJfmE0Lr-Gyg",
+    sourceTitle: "RF-DETR Keypoint"
   }
 ];
 
