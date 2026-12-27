@@ -62,20 +62,21 @@
   h1 .grad{background:linear-gradient(95deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
   .subtitle{margin:0;color:var(--ink-2);font-size:15px;max-width:760px}
 
-  /* 统计条：融入筛选面板底部 */
-  .stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line-2)}
+  /* 统计条：筛选面板顶部概览 */
+  .stats{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px;padding:0 0 14px;border-bottom:1px solid var(--line-2)}
   .stat{display:inline-flex;align-items:baseline;gap:6px;background:var(--surface-2);border:1px solid var(--line-2);border-radius:9px;padding:7px 13px}
   .stat b{font-size:16px;line-height:1.2;color:var(--brand);font-variant-numeric:tabular-nums}
   .stat span{font-size:12px;color:var(--ink-2)}
 
   /* Filter panel */
   .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;margin-top:8px}
-  .panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
-  .panel-title{font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:nowrap}
+  .head-tools{display:flex;align-items:center;gap:10px;flex-wrap:nowrap;flex-shrink:0}
+  .panel-title{font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px;white-space:nowrap}
   .panel-title .ico{color:var(--brand)}
-  .result-count{font-size:12.5px;color:var(--ink-2)}
+  .result-count{font-size:12.5px;color:var(--ink-2);white-space:nowrap}
   .result-count b{color:var(--brand)}
-  .btn-reset{border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);border-radius:8px;padding:6px 12px;font-size:12.5px;cursor:pointer;transition:.15s;font:inherit}
+  .btn-reset{border:1px solid var(--line);background:var(--surface-2);color:var(--ink-2);border-radius:8px;padding:6px 12px;font-size:12.5px;cursor:pointer;transition:.15s;font:inherit;white-space:nowrap}
   .btn-reset:hover{border-color:var(--brand-2);color:var(--brand);background:var(--brand-soft)}
   .filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
   .field{display:flex;flex-direction:column;gap:5px;min-width:0}
@@ -193,15 +194,27 @@
   html[data-theme="dark"] .type-资源清单{background:#352040;color:#e599f7;border-color:#4f2f5e}
 
   @media(max-width:760px){
-    header{padding:24px 0 14px}
+    header{padding:20px 0 12px}
     .wrap{padding:0 14px}
+    .brand-row{flex-wrap:nowrap;gap:8px}
+    .brand-mark{font-size:13px;gap:7px}
+    .brand-mark .dot{width:22px;height:22px;font-size:13px}
+    .top-links{gap:6px;flex-wrap:nowrap}
+    .theme-btn{height:30px;padding:0 10px;font-size:11.5px}
+    .theme-btn .th-ico{font-size:12.5px}
+    .mark-badge{padding:5px 11px;font-size:11.5px;gap:5px}
+    .mark-badge .mk-en{display:none}
     .panel{padding:14px}
     .filters{grid-template-columns:1fr;gap:10px}
     .table-wrap{display:none}
     .cards{display:block}
     .stat{flex:1 1 calc(50% - 4px);justify-content:center;padding:7px 10px}
     .stat b{font-size:16px}
-    .panel-head{align-items:flex-start}
+    .panel-head{gap:6px}
+    .panel-title{font-size:13px;gap:5px}
+    .head-tools{gap:6px}
+    .result-count{font-size:11.5px}
+    .btn-reset{padding:5px 8px;font-size:11.5px}
   }
 </style>
 <script>
@@ -215,7 +228,7 @@
       <span class="brand-mark"><span class="dot">★</span> GitHub 开源项目精选</span>
       <div class="top-links">
         <button class="theme-btn" id="themeBtn" type="button" title="切换浅色 / 深色背景"><span class="th-ico" id="themeIco">☀</span> <span id="themeTxt">浅色</span></button>
-        <button class="mark-badge" id="markBtn" type="button" title="联系小助手"><span class="mk-dot"></span> 码科智能 Mark.AI</button>
+        <button class="mark-badge" id="markBtn" type="button" title="联系小助手"><span class="mk-dot"></span> 码科智能<span class="mk-en"> Mark.AI</span></button>
       </div>
     </div>
     <h1>值得收藏的 <span class="grad">GitHub 开源项目精选</span></h1>
@@ -223,10 +236,13 @@
   </header>
 
   <section class="panel" aria-label="筛选面板">
+    <div class="stats" id="stats"></div>
     <div class="panel-head">
-      <div class="panel-title"><span class="ico">⚙</span> 筛选与概览</div>
-      <div class="result-count" id="resultCount"></div>
-      <button class="btn-reset" id="btnReset" type="button">↺ 清空筛选</button>
+      <div class="panel-title"><span class="ico">⚙</span> 筛选</div>
+      <div class="head-tools">
+        <div class="result-count" id="resultCount"></div>
+        <button class="btn-reset" id="btnReset" type="button">↺ 清空筛选</button>
+      </div>
     </div>
     <div class="filters">
       <div class="field">
@@ -261,7 +277,6 @@
         </select>
       </div>
     </div>
-    <div class="stats" id="stats"></div>
   </section>
 
   <section class="table-wrap" aria-label="项目表格">
@@ -307,7 +322,7 @@
     <h4>数据说明</h4>
     <ul>
       <li>Stars 数为 <b>2026-12-26</b> 通过 GitHub 公开接口核对的快照，统一以 k 为单位，会随时间变化；「推荐指数」为个人主观评分（1–5 分）。</li>
-      <li>点仓库名前的 ☆ 即可收藏。「收藏」按本机设备标识保存在浏览器本地存储（localStorage，并备份到 Cookie），无需登录，反复打开不会重置；换设备或清除浏览器数据后不会同步。</li>
+      <li>点仓库名前的 ☆ 即可收藏。「收藏」保存在本机浏览器（localStorage + Cookie 双备份，按最新时间自动同步），无需登录，反复打开不会重置；换设备或彻底清除浏览器数据后不会同步。</li>
     </ul>
   </section>
 </div>
@@ -694,9 +709,10 @@ const PROJECTS = [
   }
 ];
 
-/* ===== 本机收藏：按设备标识 + localStorage，并备份到 Cookie（参考 i-love-math） ===== */
-const DEV_KEY = 'markai_gp_device_v1';
-const FAV_PREFIX = 'markai_gp_fav_';
+/* ===== 本机收藏：固定 key + localStorage / Cookie 双备份 + 时间戳（参考 i-love-math） ===== */
+const DEV_KEY   = 'markai_gp_device_v1';   // 设备标识，仅用于区分设备，不参与收藏 key
+const FAV_KEY   = 'markai_gp_fav_v1';      // 固定收藏 key，避免设备 id 变化导致收藏丢失
+const FAV_TS_KEY = 'markai_gp_fav_ts_v1';  // 写入时间戳，判断哪份备份更新
 function writeCookie(name, val){
   try{ document.cookie = name + '=' + encodeURIComponent(val) + '; Max-Age=31536000; Path=/; SameSite=Lax'; }catch(e){}
 }
@@ -706,33 +722,47 @@ function readCookie(name){
     return row ? decodeURIComponent(row.split('=').slice(1).join('=')) : null;
   }catch(e){ return null; }
 }
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+function parseArr(v){ try{ const a = JSON.parse(v); return Array.isArray(a) ? a : null; }catch(e){ return null; } }
 function getDeviceId(){
-  let id = '';
-  try{ id = localStorage.getItem(DEV_KEY) || ''; }catch(e){}
+  let id = lsGet(DEV_KEY) || '';
   if(!id) id = readCookie(DEV_KEY) || '';
   if(!id) id = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
-  try{ localStorage.setItem(DEV_KEY, id); }catch(e){}
+  lsSet(DEV_KEY, id);
   writeCookie(DEV_KEY, id);
   return id;
 }
 const deviceId = getDeviceId();
-const FAV_KEY = FAV_PREFIX + deviceId;
 function loadFavs(){
-  let arr = [];
-  try{ arr = JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); }catch(e){}
-  if(!Array.isArray(arr)) arr = [];
-  const ck = readCookie(FAV_KEY);
-  if(ck){
-    try{ const c = JSON.parse(ck); if(Array.isArray(c)) arr = [...new Set([...arr, ...c])]; }catch(e){}
+  // 逐份比较时间戳，取最新的一份；避免旧 Cookie 把已取消的收藏「并集复活」
+  const cands = [
+    [parseArr(lsGet(FAV_KEY)),   Number(lsGet(FAV_TS_KEY) || 0)],
+    [parseArr(readCookie(FAV_KEY)), Number(readCookie(FAV_TS_KEY) || 0)]
+  ];
+  // 兼容迁移旧版按设备 id 命名的 key（视为最旧，仅兜底）
+  const oldVal = lsGet('markai_gp_fav_' + deviceId) || readCookie('markai_gp_fav_' + deviceId);
+  const oldArr = parseArr(oldVal);
+  if(oldArr) cands.push([oldArr, 0]);
+  let best = null, bestTs = -1;
+  for(const [arr, ts] of cands){
+    if(arr && ts >= bestTs){ best = arr; bestTs = ts; }
   }
-  return new Set(arr);
+  const set = new Set(best || []);
+  if(best) saveFavs(set); // 修复并同步两处备份
+  return set;
 }
 function saveFavs(set){
-  const arr = [...set];
-  try{ localStorage.setItem(FAV_KEY, JSON.stringify(arr)); }catch(e){}
-  writeCookie(FAV_KEY, JSON.stringify(arr));
+  const s = JSON.stringify([...set]);
+  const ts = String(Date.now());
+  lsSet(FAV_KEY, s); lsSet(FAV_TS_KEY, ts);
+  writeCookie(FAV_KEY, s); writeCookie(FAV_TS_KEY, ts);
 }
 let favs = loadFavs();
+
+/* 微信内置浏览器用当前窗口打开外链，顶部会出现「< 返回」而非「× 关闭」，避免误触退掉页面 */
+const IS_WX = /MicroMessenger/i.test(navigator.userAgent);
+function linkAttrs(){ return IS_WX ? 'rel="noopener"' : 'target="_blank" rel="noopener"'; }
 
 const state = { sortKey: "rating", sortDir: -1, page: 1, pageSize: 10 };
 const $ = id => document.getElementById(id);
@@ -759,13 +789,13 @@ function tagsHTML(tags){
 }
 function srcHTML(p){
   if(p.own) return '<div class="src-line"><span style="color:var(--accent);font-weight:600">★ 我的仓库</span></div>';
-  return '<div class="src-line">来源：<a href="'+p.source+'" target="_blank" rel="noopener">↗ '+p.sourceTitle+'</a></div>';
+  return '<div class="src-line">来源：<a href="'+p.source+'" '+linkAttrs()+'>↗ '+p.sourceTitle+'</a></div>';
 }
 function starsValHTML(p){
   return '<span class="stars-val"><span class="s-ico">★</span>'+fmtK(p.stars)+'</span>';
 }
 function urlHTML(p){
-  return '<a class="url-link" href="'+p.url+'" target="_blank" rel="noopener">↗ '+p.url.replace('https://','')+'</a>';
+  return '<a class="url-link" href="'+p.url+'" '+linkAttrs()+'>↗ '+p.url.replace('https://','')+'</a>';
 }
 
 function buildTagOptions(){
