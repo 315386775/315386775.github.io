@@ -706,6 +706,50 @@ const PROJECTS = [
     rating: 5,
     source: "https://mp.weixin.qq.com/s/jBFH8R2HOOgJfmE0Lr-Gyg",
     sourceTitle: "RF-DETR Keypoint"
+  },
+  {
+    name: "facebookresearch/sam-3d-objects",
+    url: "https://github.com/facebookresearch/sam-3d-objects",
+    desc: "从单张图重建 3D 要靠多视图几何拍一堆照片、还缺配对数据？Meta 开源 SAM 3D Objects，单图直接出完整 3D 形状/纹理与场景布局，杂乱遮挡下也能稳健重建，代码权重与基准全公开。",
+    stars: 7943,
+    type: "模型",
+    tags: ["3D重建", "多模态"],
+    rating: 5,
+    source: "https://mp.weixin.qq.com/s?__biz=MzU4MzU2MDg0NA==&mid=2247491161&idx=1&sn=71965773a9f0bce8a7eb71f808725923&chksm=fda665bacad1ecac216f1b863693d1245216978faded7a9c0676e7efda6b94dc0404a326c738#rd",
+    sourceTitle: "Meta SAM 3D"
+  },
+  {
+    name: "ultralytics/ultralytics",
+    url: "https://github.com/ultralytics/ultralytics",
+    desc: "边缘端想跑实时推理却被 NMS 后处理和复杂导出拖慢？Ultralytics 发布 YOLO26，原生端到端免 NMS、去掉 DFL，CPU 延迟大降，树莓派/Jetson/手机都能流畅跑。",
+    stars: 64564,
+    type: "模型",
+    tags: ["目标检测", "端侧部署"],
+    rating: 4,
+    source: "https://mp.weixin.qq.com/s?__biz=MzU4MzU2MDg0NA==&mid=2247491091&idx=1&sn=2e12b9e84e40b74327bb75a60be37330&chksm=fda665f0cad1ece6b7307056ddc4e340665502c519e7e20df6dcfe9bafddc7514030afe8a8b8#rd",
+    sourceTitle: "Ultralytics YOLO26"
+  },
+  {
+    name: "NVlabs/Eagle",
+    url: "https://github.com/NVlabs/Eagle",
+    desc: "VLM 做视觉定位靠逐 token 吐坐标，推理慢、密集场景还分不清哪个框对应哪个物体？英伟达开源 LocateAnything，并行框解码一次前向出完整框，吞吐最高 2.5 倍，吊打 Qwen3-VL。",
+    stars: 3907,
+    type: "模型",
+    tags: ["视觉定位", "多模态"],
+    rating: 5,
+    source: "https://mp.weixin.qq.com/s?__biz=MzU4MzU2MDg0NA==&mid=2247491077&idx=1&sn=6da872f87783aa5203ab4183c3aa2130&chksm=fda665e6cad1ecf0cd921eb0d40e9385d08979ddbfaca2069fe40aeeff17165475cfedc11f2c#rd",
+    sourceTitle: "英伟达 LocateAnything"
+  },
+  {
+    name: "xagao/RoSAMDepth",
+    url: "https://github.com/xagao/RoSAMDepth",
+    desc: "雨夜、眩光、模糊下自监督深度估计边界糊成一团？上海交大开源 RoSAMDepth，借 SAM 的物体级掩码先验，训练用、推理移除不增成本，在 NuScenes/RobotCar 多样条件下持续超 SOTA。",
+    stars: 8,
+    type: "模型",
+    tags: ["深度估计", "端侧部署"],
+    rating: 4,
+    source: "https://mp.weixin.qq.com/s?__biz=MzU4MzU2MDg0NA==&mid=2247492133&idx=1&sn=9fb4278a1de03b13f688257e34208569&chksm=fda599c6cad210d028ed1e63fc8934d3dafa09b86b4ca736d7b173d197179ef75626eed10421#rd",
+    sourceTitle: "RoSAMDepth 鲁棒深度估计"
   }
 ];
 
